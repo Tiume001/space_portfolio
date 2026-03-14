@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio 3D | Creative Technologist</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <header class="main-header">
+        <h1>Creative <span class="accent">Developer</span></h1>
+        <p>Esplora il mio universo digitale</p>
+    </header>
+
+    <div id="ui-overlay">
+        <!-- Pannelli dei contenuti (Glassmorphism) -->
+        <section id="panel-about" class="content-panel">
+            <button class="close-btn">&larr; Indietro</button>
+            <div class="panel-content">
+                <h2>Chi Sono</h2>
+                <p>Sono un Creative Technologist appassionato di esperienze web immersive. Unisco codice e design per
+                    creare mondi digitali unici.</p>
+                <div class="skills-mini">
+                    <span>Three.js</span>
+                    <span>GSAP</span>
+                    <span>WebGL</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-projects" class="content-panel">
+            <button class="close-btn">&larr; Indietro</button>
+            <div class="panel-content">
+                <h2>Progetti</h2>
+                <div class="project-grid">
+                    <div class="project-card">
+                        <h3>Nebula Experience</h3>
+                        <p>Simulatore di galassie interattivo.</p>
+                    </div>
+                    <div class="project-card">
+                        <h3>Quantum UI</h3>
+                        <p>Design system futuristico.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-skills" class="content-panel">
+            <button class="close-btn">&larr; Indietro</button>
+            <div class="panel-content">
+                <h2>Competenze</h2>
+                <ul class="skills-list">
+                    <li>Sviluppo Frontend (React, Vue, Vanilla JS)</li>
+                    <li>3D Web Graphics (Three.js, GLSL)</li>
+                    <li>Motion Design & Animazioni (GSAP)</li>
+                    <li>UI/UX Design (Figma)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="panel-contact" class="content-panel">
+            <button class="close-btn">&larr; Indietro</button>
+            <div class="panel-content">
+                <h2>Collegamenti</h2>
+                <p>Social e contatti professionali.</p>
+                <div class="social-links">
+                    <span>GitHub</span>
+                    <span>LinkedIn</span>
+                    <span>X (Twitter)</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="panel-experience" class="content-panel">
+            <button class="close-btn">&larr; Indietro</button>
+            <div class="panel-content">
+                <h2>Esperienze</h2>
+                <div class="experience-timeline">
+                    <div class="exp-item">
+                        <h4>Lead Creative Dev</h4>
+                        <p>Tech Corp (2023 - Presente)</p>
+                    </div>
+                    <div class="exp-item">
+                        <h4>Full Stack Engine</h4>
+                        <p>Star Startup (2021 - 2023)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Instructions Overlay -->
+    <div id="instructions">
+        <p>Trascina per ruotare &bull; Clicca sulle geometrie per esplorare</p>
+    </div>
+
+    <!-- Librerie via CDN -->
+    <script async src="https://unpkg.com/es-module-shims@1.8.0/dist/es-module-shims.js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+        "gsap": "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"
+      }
+    }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

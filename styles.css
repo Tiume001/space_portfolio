@@ -1,0 +1,236 @@
+:root {
+    --primary-color: #00f2ff;
+    --bg-dark: #050505;
+    --text-white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: var(--font-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Header */
+.main-header {
+    position: fixed;
+    top: 40px;
+    left: 40px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.main-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+}
+
+.accent {
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+.main-header p {
+    font-size: 1rem;
+    opacity: 0.6;
+}
+
+/* UI Overlay & Panels */
+#ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.content-panel {
+    position: absolute;
+    width: 90%;
+    max-width: 600px;
+    padding: 40px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(30px);
+    pointer-events: auto;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.content-panel.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.panel-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.panel-content p {
+    line-height: 1.6;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+.close-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-white);
+    padding: 8px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    transition: background 0.3s;
+}
+
+.close-btn:hover {
+    background: var(--glass-border);
+}
+
+/* Specific Content Layouts */
+.project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.project-card {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+}
+
+.skills-mini span,
+.social-links span {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(0, 242, 255, 0.1);
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-right: 8px;
+    margin-top: 10px;
+}
+
+.contact-link {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--primary-color);
+    color: var(--bg-dark);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+/* 3D Labels (CSS2D) */
+.scene-label {
+    color: white;
+    font-family: var(--font-main);
+    font-size: 0.75rem; /* ~12px */
+    letter-spacing: 1px;
+    font-weight: 400;
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.4), 0 0 20px rgba(0, 0, 0, 0.8);
+    opacity: 0.4;
+    pointer-events: none;
+    /* Let clicks pass through to the 3D object */
+    user-select: none;
+    white-space: nowrap;
+    /* GSAP prenderà il controllo delle animazioni su trasformazioni e opacità */
+}
+
+/* La classe highlight verrà ora gestita parzialmente da CSS e JS (GSAP) */
+.scene-label.active-section {
+    opacity: 0 !important; /* Forza la scomparsa quando dentro una sezione */
+}
+
+/* Experience Timeline */
+.experience-timeline {
+    border-left: 2px solid var(--glass-border);
+    padding-left: 20px;
+}
+
+.exp-item {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.exp-item::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+#instructions {
+    position: fixed;
+    bottom: 40px;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+    opacity: 0.5;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-header {
+        top: 20px;
+        left: 20px;
+    }
+
+    .main-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .content-panel {
+        padding: 25px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
